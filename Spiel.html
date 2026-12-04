@@ -1,0 +1,249 @@
+<title>Spiel</title>
+
+
+
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquarium mit detaillierten Fischen</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: linear-gradient(180deg, #0077be 0%, #002244 100%);
+            height: 100vh;
+            width: 100vw;
+            user-select: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header oben */
+        #header {
+            width: 100%;
+            max-width: 798px;
+            height: 55px;
+            background-color: lightgrey;
+            border-bottom: 5px solid black;
+            margin: 0 auto 10px auto;
+            padding-left: 10px;
+            font-family: 'Calibri', sans-serif;
+            font-size: 25px;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+        }
+
+        #header a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        #header a:hover {
+            color: rgb(0, 0, 0);
+        }
+
+        /* Aquarium-Bereich */
+        #aquarium {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .hinweis {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.85);
+            font-family: sans-serif;
+            font-size: 16px;
+            pointer-events: none;
+        }
+
+        /* Fische */
+        .fisch {
+            position: absolute;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            cursor: pointer;
+            transition: filter 0.2s;
+            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        .fisch:hover {
+            filter: brightness(1.15) drop-shadow(0 6px 12px rgba(255, 255, 255, 0.3));
+        }
+
+        @keyframes schwimmenRechts {
+            0% { transform: translateX(-180px) translateY(0px); }
+            50% { transform: translateX(50vw) translateY(-18px); }
+            100% { transform: translateX(calc(100vw + 180px)) translateY(0px); }
+        }
+
+        @keyframes schwimmenLinks {
+            0% { transform: translateX(calc(100vw + 180px)) scaleX(-1) translateY(0px); }
+            50% { transform: translateX(50vw) scaleX(-1) translateY(18px); }
+            100% { transform: translateX(-180px) scaleX(-1) translateY(0px); }
+        }
+
+        .fisch-1 { top: 12%; width: 130px; animation-name: schwimmenRechts; animation-duration: 15s; }
+        .fisch-2 { top: 34%; width: 125px; animation-name: schwimmenLinks; animation-duration: 19s; animation-delay: -5s; }
+        .fisch-3 { top: 58%; width: 115px; animation-name: schwimmenRechts; animation-duration: 23s; animation-delay: -10s; }
+        .fisch-4 { top: 78%; width: 95px;  animation-name: schwimmenLinks; animation-duration: 12s; animation-delay: -2s; }
+
+        /* Explosion */
+        .partikel {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: explosion 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .druckwelle {
+            position: fixed;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            animation: welle 0.6s ease-out forwards;
+        }
+
+        @keyframes explosion {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @keyframes welle {
+            0% {
+                width: 10px;
+                height: 10px;
+                opacity: 1;
+            }
+            100% {
+                width: 180px;
+                height: 180px;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="header">
+        <a href="#">Mein Aquarium</a>
+    </div>
+
+    <div id="aquarium">
+        <div class="hinweis">Klicke auf einen Fisch!</div>
+
+        <!-- Modell 1: Clownfisch mit Streifen und Flossenrändern -->
+        <svg class="fisch fisch-1" data-farbe="#ff6b00" viewBox="0 0 150 90" xmlns="http://w3.org">
+            <!-- Schwanzflosse -->
+            <path d="M 35,45 C 15,20 5,25 10,45 C 5,65 15,70 35,45 Z" fill="#ff6b00" stroke="#1a1a1a" stroke-width="2.5"/>
+            <!-- Rückenflosse -->
+            <path d="M 50,24 C 65,5 95,5 105,26 Z" fill="#ff6b00" stroke="#1a1a1a" stroke-width="2.5"/>
+            <!-- Bauchflosse -->
+            <path d="M 65,64 C 75,80 90,78 95,62 Z" fill="#ff6b00" stroke="#1a1a1a" stroke-width="2.5"/>
+            <!-- Körper -->
+            <path d="M 32,45 C 32,18 115,15 135,45 C 115,75 32,72 32,45 Z" fill="#ff6b00"/>
+            <!-- Weiße Clownfisch-Streifen -->
+            <path d="M 52,24 C 57,45 57,45 52,66 L 62,67 C 67,45 67,45 62,23 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+            <path d="M 88,21 C 94,45 94,45 88,69 L 99,67 C 104,45 104,45 99,23 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+            <!-- Seitenflosse -->
+            <path d="M 85,48 C 72,42 68,58 82,60 Z" fill="#ff8c00" stroke="#1a1a1a" stroke-width="2"/>
+            <!-- Auge & Mund -->
+            <circle cx="118" cy="39" r="5.5" fill="#ffffff"/>
+            <circle cx="119.5" cy="39" r="3" fill="#000000"/>
+            <circle cx="120.5" cy="37.5" r="1" fill="#ffffff"/>
+            <path d="M 130,49 Q 134,51 135,47" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Modell 2: Tropischer Skalar (Segelflosser) -->
+        <svg class="fisch fisch-2" data-farbe="#ff4081" viewBox="0 0 150 120" xmlns="http://w3.org">
+            <!-- Lange Rücken- & Bauchflosse -->
+            <path d="M 65,35 C 50,5 30,0 20,5 C 35,20 45,35 45,45 Z" fill="#ff80ab"/>
+            <path d="M 65,85 C 50,115 30,120 20,115 C 35,100 45,85 45,75 Z" fill="#ff80ab"/>
+            <!-- Schwanzflosse -->
+            <path d="M 35,60 L 10,42 L 18,60 L 10,78 Z" fill="#f50057"/>
+            <!-- Rautenförmiger Körper -->
+            <path d="M 32,60 C 55,25 105,30 130,60 C 105,90 55,95 32,60 Z" fill="#fce4ec"/>
+            <!-- Dunkle Zierstreifen -->
+            <path d="M 65,34 L 74,34 L 74,86 L 65,86 Z" fill="#ad1457" opacity="0.85"/>
+            <path d="M 92,39 L 100,42 L 100,78 L 92,81 Z" fill="#ad1457" opacity="0.85"/>
+            <!-- Seitenflosse -->
+            <path d="M 88,62 L 72,54 L 74,70 Z" fill="#ff4081"/>
+            <!-- Auge -->
+            <circle cx="112" cy="54" r="5" fill="#ffd54f"/>
+            <circle cx="113" cy="54" r="2.5" fill="#000000"/>
+        </svg>
+
+        <!-- Modell 3: Kugelfisch mit Stacheln und Punkten -->
+        <svg class="fisch fisch-3" data-farbe="#4dd0e1" viewBox="0 0 140 100" xmlns="http://w3.org">
+            <!-- Schwanzflosse -->
+            <path d="M 32,50 L 8,32 C 14,50 14,50 8,68 Z" fill="#0097a7"/>
+            <!-- Kleine Stacheln oben & unten -->
+            <polygon points="65,18 68,8 73,18" fill="#e0f7fa"/>
+            <polygon points="85,18 89,9 93,19" fill="#e0f7fa"/>
+            <polygon points="65,82 68,92 73,82" fill="#e0f7fa"/>
+            <polygon points="85,82 89,91 93,81" fill="#e0f7fa"/>
+            <!-- Runder Körper -->
+            <ellipse cx="78" cy="50" rx="46" ry="33" fill="#26c6da"/>
+            <!-- Heller Bauch -->
+            <path d="M 34,54 C 45,84 110,84 122,54 C 100,66 55,66 34,54 Z" fill="#e0f7fa"/>
+            <!-- Flecken auf dem Rücken -->
+            <circle cx="62" cy="34" r="3.5" fill="#00838f"/>
+            <circle cx="78" cy="28" r="4" fill="#00838f"/>
+            <circle cx="94" cy="34" r="3" fill="#00838f"/>
+            <circle cx="70" cy="44" r="3" fill="#00838f"/>
+            <!-- Kleine Seitenflosse -->
+            <path d="M 76,54 C 64,48 62,64 75,62 Z" fill="#80deea"/>
+            <!-- Großes Auge & Kussmund -->
+            <circle cx="107" cy="43" r="7" fill="#ffffff"/>
+            <circle cx="109" cy="43" r="3.5" fill="#000000"/>
+            <circle cx="110" cy="41" r="1.2" fill="#ffffff"/>
+            <ellipse cx="123" cy="53" rx="3" ry="4" fill="#006064"/>
+        </svg>
+
+        <!-- Modell 4: Leuchtender Neonfisch -->
+        <svg class="fisch fisch-4" data-farbe="#00e5ff" viewBox="0 0 130 60" xmlns="http://w3.org">
+            <!-- Gegabelte Schwanzflosse -->
+            <path d="M 28,30 L 4,12 L 14,30 L 4,48 Z" fill="#ff1744" opacity="0.85"/>
+            <!-- Rückenflosse -->
+            <path d="M 55,16 L 45,4 L 72,15 Z" fill="#80d8ff"/>
+            <!-- Schlanker Körper -->
+            <path d="M 25,30 C 45,10 95,10 120,30 C 95,50 45,50 25,30 Z" fill="#cfd8dc"/>
+            <!-- Roter Unterbauch -->
+            <path d="M 28,32 C 45,48 80,48 92,34 Z" fill="#ff1744"/>
+            <!-- Leuchtend blauer Neon-Streifen -->
+            <path d="M 32,27 Q 75,22 108,27 L 106,31 Q 75,27 32,30 Z" fill="#00e5ff"/>
+            <!-- Auge -->
+            <circle cx="106" cy="26" r="4" fill="#ffffff"/>
+            <circle cx="107" cy="26" r="2" fill="#000000"/>
+        </svg>
+    </div>
+
+    <script>
+        document.querySelectorAll('.fisch').forEach (fisch => 
+            fisch.addEventListener('click', function() 
+                const rect = this.getBoundingClientRect()
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                const fischFarbe = this.getAttribute('data-farbe');
+
+                this.style.visibility = 'hidden';
+
+
